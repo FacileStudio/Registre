@@ -635,3 +635,14 @@ applications:
         scopes: [diapo.read, diapo.write]
       - audience: clap
         scopes: [clap.read, clap.write]
+
+  # Forge, the suite's Forgejo git server at forge.facile.studio. Its "Sign in
+  # with Facile" button runs Forgejo's OAuth2 source named Facile, so the
+  # redirect is /user/oauth2/Facile/callback, byte for byte. Forgejo reads
+  # identity from the standard claims only; it needs email for the account.
+  - client_id: forge
+    name: Forge
+    secret_env: REGISTRE_SEED_FORGE_SECRET
+    redirect_uris:
+      - https://forge.facile.studio/user/oauth2/Facile/callback
+    scopes: [openid, profile, email]

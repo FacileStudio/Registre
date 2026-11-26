@@ -81,6 +81,12 @@ func TestEverySuiteRedirectKeepsTheAPIPrefix(t *testing.T) {
 				}
 				continue
 			}
+			if app.ClientID == "forge" {
+				if uri != "https://forge.facile.studio/user/oauth2/Facile/callback" {
+					t.Errorf("%s: redirect %q is not the Forgejo OAuth2 callback", app.Name, uri)
+				}
+				continue
+			}
 			if !strings.HasSuffix(uri, "/api/auth/oidc/callback") {
 				t.Errorf("%s: redirect %q does not end in /api/auth/oidc/callback", app.Name, uri)
 			}
